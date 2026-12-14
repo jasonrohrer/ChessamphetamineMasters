@@ -1,9 +1,9 @@
 
-whiteOn=1;
-redOn=1;
-pawnOn=1;
-wallOn=1;
-
+whiteOn=0;
+redOn=0;
+pawnOn=0;
+wallOn=0;
+queenOn=1;
 scene();
 
 
@@ -11,8 +11,11 @@ module scene() {
     chessBoard();
     wall();
     
-    translate( [70,40])
+    translate( [70,40,1])
         pawn();
+    
+    translate( [70,40,1])
+    queen();
 }
 
 
@@ -60,7 +63,19 @@ module pawn() {
             pawnOutline();
 }
 
+module queen() {
+    if( queenOn )
+        rotate([90,0,0])
+        linear_extrude( height=0.05, convexity=20)
+            queenOutline();
+}
+
+
 
 module pawnOutline() {
     import( file = "pawnOutline.dxf", layer="Outline", $fn=200 );
+}
+
+module queenOutline() {
+    import( file = "pawnOutline.dxf", layer="QueenOutlineFull", $fn=200 );
 }
