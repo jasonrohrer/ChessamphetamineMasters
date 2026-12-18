@@ -1,27 +1,35 @@
 
 sidesOn=1;
 
-screenOn=0;
+screenOn=1;
 
-centerOn=0;
+centerOn=1;
 
-headerOn=0;
+headerOn=1;
+
+floorOn=1;
+
+wallOn=1;
 
 sideWall();
 
 translate( [23,0,0 ])
     sideWall();
 
-translate([23,0,0])    
+translate([23-.5,0,0])    
     innerBox();
 
 color( "red" )
-translate([23,0,0])    
+translate([23-.5,0,0])    
     headerBox();
     
 translate( [23/2 - .5, 56, 50.5] )
     screen();
 
+
+floor();
+
+wall();
 
 module sideWall() {
     if( sidesOn )
@@ -60,6 +68,18 @@ module screen() {
         }
 }
 
+module floor() {
+    if( floorOn )
+        translate( [ -500, -550, -1.1] )
+            cube( [1000,1000, 2] );
+}
+
+
+module wall() {
+    if( wallOn )
+        translate( [ -500, 70, -5] )
+            cube( [1000,2, 200] );
+}
 
 module side() {
     import( file = "cabinet.dxf", layer="Side", $fn=200 );
@@ -73,3 +93,4 @@ module inner() {
 module header() {
     import( file = "cabinet.dxf", layer="Header", $fn=200 );
 }
+
